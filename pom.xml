@@ -26,30 +26,6 @@
 
 	<vendor.groupId>org.dataflowanalysis.vendor</vendor.groupId>
 	<static.repo.path>${project.build.directory}/staging-repo</static.repo.path>
-	<eclipse.platform.version>3.33.100</eclipse.platform.version>
-	<eclipse.resources.version>3.22.200</eclipse.resources.version>
-	<eclipse.ui.ide.version>3.22.600</eclipse.ui.ide.version>
-	<eclipse.ui.version>3.207.200</eclipse.ui.version>
-	<eclipse.ui.views.version>3.12.600</eclipse.ui.views.version>
-	<eclipse.ui.workbench.version>3.135.100</eclipse.ui.workbench.version>
-	<eclipse.jface.text.version>3.28.0</eclipse.jface.text.version>
-	<eclipse.equinox.common.version>3.20.100</eclipse.equinox.common.version>
-	<eclipse.swt.version>3.130.0</eclipse.swt.version>
-	<emf.ecore.version>2.36.0</emf.ecore.version>
-	<emf.ecore.xmi.version>2.37.0</emf.ecore.xmi.version>
-	<emf.common.version>2.30.0</emf.common.version>
-	<emf.edit.version>2.18.0</emf.edit.version>
-	<emf.ecore.change.version>2.15.0</emf.ecore.change.version>
-	<emf.codegen.ecore.version>2.38.0</emf.codegen.ecore.version>
-	<emf.codegen.version>2.23.0</emf.codegen.version>
-	<jdt.core.version>3.38.0</jdt.core.version>
-	<xtext.version>2.35.0</xtext.version>
-	<mwe.version>1.12.0</mwe.version>
-	<mwe2.version>2.18.0</mwe2.version>
-	<log4j.version>1.2.17</log4j.version>
-	<guava.version>33.3.0-jre</guava.version>
-	<jackson.version>2.18.4</jackson.version>
-	<junit.version>5.12.2</junit.version>
  </properties>
 
  <repositories>
@@ -75,162 +51,77 @@
 		<dependency>
 			<groupId>org.eclipse.platform</groupId>
 			<artifactId>org.eclipse.core.runtime</artifactId>
-			<version>${eclipse.platform.version}</version>
+			<version>3.33.100</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.platform</groupId>
 			<artifactId>org.eclipse.core.resources</artifactId>
-			<version>${eclipse.resources.version}</version>
+			<version>3.22.200</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.platform</groupId>
 			<artifactId>org.eclipse.ui.ide</artifactId>
-			<version>${eclipse.ui.ide.version}</version>
+			<version>3.22.600</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.emf</groupId>
 			<artifactId>org.eclipse.emf.ecore</artifactId>
-			<version>${emf.ecore.version}</version>
+			<version>2.36.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.emf</groupId>
 			<artifactId>org.eclipse.emf.ecore.xmi</artifactId>
-			<version>${emf.ecore.xmi.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.emf</groupId>
-			<artifactId>org.eclipse.emf.common</artifactId>
-			<version>${emf.common.version}</version>
+			<version>2.37.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.emf</groupId>
 			<artifactId>org.eclipse.emf.edit</artifactId>
-			<version>${emf.edit.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.emf</groupId>
-			<artifactId>org.eclipse.emf.ecore.change</artifactId>
-			<version>${emf.ecore.change.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.emf</groupId>
-			<artifactId>org.eclipse.emf.codegen.ecore</artifactId>
-			<version>${emf.codegen.ecore.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.emf</groupId>
-			<artifactId>org.eclipse.emf.codegen</artifactId>
-			<version>${emf.codegen.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.jdt</groupId>
-			<artifactId>org.eclipse.jdt.core</artifactId>
-			<version>${jdt.core.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.platform</groupId>
-			<artifactId>org.eclipse.equinox.common</artifactId>
-			<version>${eclipse.equinox.common.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.platform</groupId>
-			<artifactId>org.eclipse.ui</artifactId>
-			<version>${eclipse.ui.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.platform</groupId>
-			<artifactId>org.eclipse.ui.views</artifactId>
-			<version>${eclipse.ui.views.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.platform</groupId>
-			<artifactId>org.eclipse.ui.workbench</artifactId>
-			<version>${eclipse.ui.workbench.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.platform</groupId>
-			<artifactId>org.eclipse.jface.text</artifactId>
-			<version>${eclipse.jface.text.version}</version>
+			<version>2.18.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.xtext</groupId>
 			<artifactId>org.eclipse.xtext</artifactId>
-			<version>${xtext.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.xtext</groupId>
-			<artifactId>org.eclipse.xtext.xbase</artifactId>
-			<version>${xtext.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.xtext</groupId>
-			<artifactId>org.eclipse.xtext.xbase.lib</artifactId>
-			<version>${xtext.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.xtext</groupId>
-			<artifactId>org.eclipse.xtext.util</artifactId>
-			<version>${xtext.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.xtext</groupId>
-			<artifactId>org.eclipse.xtext.common.types</artifactId>
-			<version>${xtext.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.xtext</groupId>
-			<artifactId>org.eclipse.xtext.ecore</artifactId>
-			<version>${xtext.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.xtend</groupId>
-			<artifactId>org.eclipse.xtend.core</artifactId>
-			<version>${xtext.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.eclipse.xtend</groupId>
-			<artifactId>org.eclipse.xtend.lib</artifactId>
-			<version>${xtext.version}</version>
+			<version>2.35.0</version>
 		</dependency>
 		<dependency>
 			<groupId>log4j</groupId>
 			<artifactId>log4j</artifactId>
-			<version>${log4j.version}</version>
+			<version>1.2.17</version>
 		</dependency>
 		<dependency>
 			<groupId>com.google.guava</groupId>
 			<artifactId>guava</artifactId>
-			<version>${guava.version}</version>
+			<version>33.3.0-jre</version>
 		</dependency>
 		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-annotations</artifactId>
-			<version>${jackson.version}</version>
+			<version>2.18.4</version>
 		</dependency>
 		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-core</artifactId>
-			<version>${jackson.version}</version>
+			<version>2.18.4</version>
 		</dependency>
 		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
-			<version>${jackson.version}</version>
+			<version>2.18.4</version>
 		</dependency>
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
 			<artifactId>junit-jupiter-api</artifactId>
-			<version>${junit.version}</version>
+			<version>5.12.2</version>
 		</dependency>
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
 			<artifactId>junit-jupiter-params</artifactId>
-			<version>${junit.version}</version>
+			<version>5.12.2</version>
 		</dependency>
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
 			<artifactId>junit-jupiter-engine</artifactId>
-			<version>${junit.version}</version>
+			<version>5.12.2</version>
 		</dependency>
 
 		<dependency>
@@ -287,32 +178,32 @@
 		<dependency>
 			<groupId>org.eclipse.emf</groupId>
 			<artifactId>org.eclipse.emf.mwe.utils</artifactId>
-			<version>${mwe.version}</version>
+			<version>1.12.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.emf</groupId>
 			<artifactId>org.eclipse.emf.mwe.core</artifactId>
-			<version>${mwe.version}</version>
+			<version>1.12.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.emf</groupId>
 			<artifactId>org.eclipse.emf.mwe2.launch</artifactId>
-			<version>${mwe2.version}</version>
+			<version>2.18.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.emf</groupId>
 			<artifactId>org.eclipse.emf.mwe2.lib</artifactId>
-			<version>${mwe2.version}</version>
+			<version>2.18.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.emf</groupId>
 			<artifactId>org.eclipse.emf.mwe2.language</artifactId>
-			<version>${mwe2.version}</version>
+			<version>2.18.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.emf</groupId>
 			<artifactId>org.eclipse.emf.mwe2.runtime</artifactId>
-			<version>${mwe2.version}</version>
+			<version>2.18.0</version>
 		</dependency>
 	</dependencies>
  </dependencyManagement>
@@ -407,52 +298,52 @@
 					<dependency>
 						<groupId>org.eclipse.emf</groupId>
 						<artifactId>org.eclipse.emf.mwe.utils</artifactId>
-						<version>${mwe.version}</version>
+						<version>1.12.0</version>
 					</dependency>
 					<dependency>
 						<groupId>org.eclipse.emf</groupId>
 						<artifactId>org.eclipse.emf.mwe.core</artifactId>
-						<version>${mwe.version}</version>
+						<version>1.12.0</version>
 					</dependency>
 					<dependency>
 						<groupId>org.eclipse.emf</groupId>
 						<artifactId>org.eclipse.emf.mwe2.launch</artifactId>
-						<version>${mwe2.version}</version>
+						<version>2.18.0</version>
 					</dependency>
 					<dependency>
 						<groupId>org.eclipse.emf</groupId>
 						<artifactId>org.eclipse.emf.mwe2.lib</artifactId>
-						<version>${mwe2.version}</version>
+						<version>2.18.0</version>
 					</dependency>
 					<dependency>
 						<groupId>org.eclipse.emf</groupId>
 						<artifactId>org.eclipse.emf.mwe2.language</artifactId>
-						<version>${mwe2.version}</version>
+						<version>2.18.0</version>
 					</dependency>
 					<dependency>
 						<groupId>org.eclipse.emf</groupId>
 						<artifactId>org.eclipse.emf.mwe2.runtime</artifactId>
-						<version>${mwe2.version}</version>
+						<version>2.18.0</version>
 					</dependency>
 					<dependency>
 						<groupId>org.eclipse.xtext</groupId>
 						<artifactId>org.eclipse.xtext</artifactId>
-						<version>${xtext.version}</version>
+						<version>2.35.0</version>
 					</dependency>
 					<dependency>
 						<groupId>org.eclipse.xtext</groupId>
 						<artifactId>org.eclipse.xtext.xbase</artifactId>
-						<version>${xtext.version}</version>
+						<version>2.35.0</version>
 					</dependency>
 					<dependency>
 						<groupId>org.eclipse.emf</groupId>
 						<artifactId>org.eclipse.emf.codegen.ecore</artifactId>
-						<version>${emf.codegen.ecore.version}</version>
+						<version>2.38.0</version>
 					</dependency>
 					<dependency>
 						<groupId>log4j</groupId>
 						<artifactId>log4j</artifactId>
-						<version>${log4j.version}</version>
+						<version>1.2.17</version>
 					</dependency>
 				</dependencies>
 			</plugin>

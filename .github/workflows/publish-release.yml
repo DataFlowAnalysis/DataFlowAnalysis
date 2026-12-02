@@ -8,7 +8,7 @@ jobs:
   build_and_publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -42,6 +42,16 @@ jobs:
 
       - name: Build, Verify and Publish Release
         run: mvn clean deploy -Dstatic.repo.path="${{ github.workspace }}/maven-repo"
+
+      - name: Upload CLI jars to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${{ github.ref_name }}" \
+            bundles/org.dataflowanalysis.analysis.pcm/target/pcm-*-cli.jar \
+            bundles/org.dataflowanalysis.analysis.dfd/target/dfd-*-cli.jar \
+            bundles/org.dataflowanalysis.converter/target/converter-*-cli.jar \
+            --clobber
 
       - name: Push to static Maven repo
         working-directory: maven-repo

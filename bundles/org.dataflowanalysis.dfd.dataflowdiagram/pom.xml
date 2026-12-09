@@ -7,7 +7,7 @@
 		<version>5.0.0-SNAPSHOT</version>
 		<relativePath>../</relativePath>
 	</parent>
-	<artifactId>dfd.dataflowdiagram</artifactId>
+	<artifactId>org.dataflowanalysis.dfd.dataflowdiagram</artifactId>
 	<packaging>jar</packaging>
 
 	<dependencies>
@@ -25,18 +25,12 @@
 		</dependency>
 		<dependency>
 			<groupId>org.dataflowanalysis.analysis</groupId>
-			<artifactId>dfd.datadictionary</artifactId>
+			<artifactId>org.dataflowanalysis.dfd.datadictionary</artifactId>
 			<version>${project.version}</version>
 		</dependency>
 	</dependencies>
 
 	<build>
-		<resources>
-			<resource>
-				<directory>${project.basedir}/model</directory>
-				<targetPath>model</targetPath>
-			</resource>
-		</resources>
 		<plugins>
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>

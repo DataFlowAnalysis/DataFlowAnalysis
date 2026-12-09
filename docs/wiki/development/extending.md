@@ -21,7 +21,7 @@ Artifacts are published to a static Maven repository:
 <dependencies>
 	<dependency>
 		<groupId>org.dataflowanalysis.analysis</groupId>
-		<artifactId>core</artifactId>
+		<artifactId>org.dataflowanalysis.analysis</artifactId>
 		<version><!-- see the latest release on GitHub --></version>
 	</dependency>
 </dependencies>
@@ -31,17 +31,17 @@ The `groupId` is `org.dataflowanalysis.analysis` for every module. Available art
 
 | Artifact ID | Description |
 | --- | --- |
-| `core` | Core functionality of the analysis |
-| `pcm` | PCM-based analysis support |
-| `dfd` | DFD-based analysis support |
-| `converter` | Model converter between DFD, PCM, WebDFD, ... |
-| `examplemodels` | Example models used in tests and documentation |
-| `dfd.dataflowdiagram` | Data Flow Diagram metamodel |
-| `dfd.dataflowdiagram.edit` | EMF.Edit providers for the Data Flow Diagram metamodel |
-| `dfd.dataflowdiagram.editor` | Eclipse editor for Data Flow Diagram models |
-| `dfd.datadictionary` | Data Dictionary metamodel |
-| `dfd.datadictionary.edit` | EMF.Edit providers for the Data Dictionary metamodel |
-| `dfd.datadictionary.editor` | Eclipse editor for Data Dictionary models |
+| `org.dataflowanalysis.analysis` | Core functionality of the analysis |
+| `org.dataflowanalysis.analysis.pcm` | PCM-based analysis support |
+| `org.dataflowanalysis.analysis.dfd` | DFD-based analysis support |
+| `org.dataflowanalysis.converter` | Model converter between DFD, PCM, WebDFD, ... |
+| `org.dataflowanalysis.examplemodels` | Example models used in tests and documentation |
+| `org.dataflowanalysis.dfd.dataflowdiagram` | Data Flow Diagram metamodel |
+| `org.dataflowanalysis.dfd.dataflowdiagram.edit` | EMF.Edit providers for the Data Flow Diagram metamodel |
+| `org.dataflowanalysis.dfd.dataflowdiagram.editor` | Eclipse editor for Data Flow Diagram models |
+| `org.dataflowanalysis.dfd.datadictionary` | Data Dictionary metamodel |
+| `org.dataflowanalysis.dfd.datadictionary.edit` | EMF.Edit providers for the Data Dictionary metamodel |
+| `org.dataflowanalysis.dfd.datadictionary.editor` | Eclipse editor for Data Dictionary models |
 
 ## Referencing the DFD Ecore Models in a Custom Metamodel
 
@@ -49,8 +49,8 @@ The [Data Flow Diagram](/wiki/dfd/) and Data Dictionary metamodels are plain EMF
 
 | Model | nsURI | Maven Artifact ID |
 | --- | --- | --- |
-| Data Flow Diagram | `http://dataflowanalysis.org/dfd/dataflowdiagram` | `dfd.dataflowdiagram` |
-| Data Dictionary | `http://dataflowanalysis.org/dfd/datadictionary` | `dfd.datadictionary` |
+| Data Flow Diagram | `http://dataflowanalysis.org/dfd/dataflowdiagram` | `org.dataflowanalysis.dfd.dataflowdiagram` |
+| Data Dictionary | `http://dataflowanalysis.org/dfd/datadictionary` | `org.dataflowanalysis.dfd.datadictionary` |
 
 Their `.ecore`/`.genmodel` files are packaged inside those jars under `model/` (e.g. `model/dataflowdiagram.ecore`), alongside the generated Java API. 
 Most extensions don't need access to these directly: Using a normal dependency and using the generated classes (`DataFlowDiagramFactory`, `DataDictionaryFactory`, ...) is enough, since loading those classes registers their `EPackage` automatically, so standalone EMF resolution by nsURI works out of the box.

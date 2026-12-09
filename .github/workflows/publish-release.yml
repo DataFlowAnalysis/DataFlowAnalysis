@@ -48,9 +48,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release upload "${{ github.ref_name }}" \
-            bundles/org.dataflowanalysis.analysis.pcm/target/pcm-*-cli.jar \
-            bundles/org.dataflowanalysis.analysis.dfd/target/dfd-*-cli.jar \
-            bundles/org.dataflowanalysis.converter/target/converter-*-cli.jar \
+            bundles/org.dataflowanalysis.analysis.pcm/target/org.dataflowanalysis.analysis.pcm-*-cli.jar \
+            bundles/org.dataflowanalysis.analysis.dfd/target/org.dataflowanalysis.analysis.dfd-*-cli.jar \
+            bundles/org.dataflowanalysis.converter/target/org.dataflowanalysis.converter-*-cli.jar \
             --clobber
 
       - name: Push to static Maven repo

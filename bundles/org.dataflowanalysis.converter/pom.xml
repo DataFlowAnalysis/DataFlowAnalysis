@@ -7,18 +7,18 @@
 		<version>5.0.0-SNAPSHOT</version>
 		<relativePath>../</relativePath>
 	</parent>
-	<artifactId>converter</artifactId>
+	<artifactId>org.dataflowanalysis.converter</artifactId>
 	<packaging>jar</packaging>
 
 	<dependencies>
 		<dependency>
 			<groupId>org.dataflowanalysis.analysis</groupId>
-			<artifactId>dfd.datadictionary</artifactId>
+			<artifactId>org.dataflowanalysis.dfd.datadictionary</artifactId>
 			<version>${project.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.dataflowanalysis.analysis</groupId>
-			<artifactId>dfd.dataflowdiagram</artifactId>
+			<artifactId>org.dataflowanalysis.dfd.dataflowdiagram</artifactId>
 			<version>${project.version}</version>
 		</dependency>
 		<dependency>
@@ -43,17 +43,17 @@
 		</dependency>
 		<dependency>
 			<groupId>org.dataflowanalysis.analysis</groupId>
-			<artifactId>core</artifactId>
+			<artifactId>org.dataflowanalysis.analysis</artifactId>
 			<version>${project.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.dataflowanalysis.analysis</groupId>
-			<artifactId>pcm</artifactId>
+			<artifactId>org.dataflowanalysis.analysis.pcm</artifactId>
 			<version>${project.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.dataflowanalysis.analysis</groupId>
-			<artifactId>dfd</artifactId>
+			<artifactId>org.dataflowanalysis.analysis.dfd</artifactId>
 			<version>${project.version}</version>
 		</dependency>
 		<dependency>

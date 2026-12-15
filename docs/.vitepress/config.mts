@@ -77,6 +77,18 @@ export default withMermaid({
                   {
                     text: "Constraint DSL",
                     link: "/wiki/dsl/",
+                    items: [
+                      {
+                        text: "Flow Types",
+                        link: "/wiki/dsl/flow-types",
+                        items: [
+                          { text: "neverFlows", link: "/wiki/dsl/never-flows" },
+                          { text: "flows", link: "/wiki/dsl/flows" },
+                          { text: "alwaysFlows", link: "/wiki/dsl/always-flows" },
+                          { text: "notAlwaysFlows", link: "/wiki/dsl/not-always-flows" },
+                        ],
+                      },
+                    ],
                   },
                   {
                     text: "Enhanced Visualization",

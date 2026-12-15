@@ -12,6 +12,9 @@ import org.dataflowanalysis.analysis.dsl.selectors.AbstractSelector;
 import org.dataflowanalysis.analysis.dsl.selectors.conditional.ConditionalSelector;
 import org.dataflowanalysis.analysis.utils.LoggerManager;
 
+/**
+ * The source selector must not reach the destination selector in at least one variant
+ */
 public class NotAlwaysFlowType extends AbstractFlowType {
     private static final Logger logger = LoggerManager.getLogger(NotAlwaysFlowType.class);
 
@@ -41,10 +44,6 @@ public class NotAlwaysFlowType extends AbstractFlowType {
             return true;
         }
 
-        if (alternateNodes.isEmpty()) {
-            logger.debug(String.format(SUCCEEDED_MATCHING_MESSAGE, vertex));
-            return true;
-        }
         boolean matchedAlternate = false;
         for (AbstractVertex<?> alternateVertex : alternateNodes) {
             boolean matchedAlternateVertex = destinationSelector.matchesSource(alternateVertex, constraintTrace);

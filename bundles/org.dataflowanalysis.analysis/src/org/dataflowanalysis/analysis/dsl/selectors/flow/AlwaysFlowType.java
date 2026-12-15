@@ -35,9 +35,6 @@ public class AlwaysFlowType extends AbstractFlowType {
                 matched = false;
             }
 
-            if (alternateNodes.isEmpty()) {
-                matched = false;
-            }
             boolean matchedAlternate = false;
             for (AbstractVertex<?> alternateVertex : alternateNodes) {
                 boolean matchedAlternateVertex = destinationSelector.matchesSource(alternateVertex, constraintTrace);

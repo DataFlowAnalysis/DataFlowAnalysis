@@ -15,8 +15,8 @@ import org.dataflowanalysis.analysis.utils.LoggerManager;
 public class AlwaysFlowType extends AbstractFlowType {
     private static final Logger logger = LoggerManager.getLogger(AlwaysFlowType.class);
 
-    public AlwaysFlowType(AbstractSelector sourceSelector, AbstractSelector destinationSelector,
-            List<ConditionalSelector> conditionalSelectors, FlowGraphCollection flowGraphCollection) {
+    public AlwaysFlowType(AbstractSelector sourceSelector, AbstractSelector destinationSelector, List<ConditionalSelector> conditionalSelectors,
+            FlowGraphCollection flowGraphCollection) {
         super(sourceSelector, destinationSelector, conditionalSelectors, flowGraphCollection);
     }
 
@@ -37,7 +37,7 @@ public class AlwaysFlowType extends AbstractFlowType {
 
             boolean matchedAlternate = false;
             for (AbstractVertex<?> alternateVertex : alternateNodes) {
-                boolean matchedAlternateVertex = destinationSelector.matchesSource(alternateVertex, constraintTrace);
+                boolean matchedAlternateVertex = destinationSelector.matchesDestination(alternateVertex, constraintTrace);
                 if (!matchedAlternateVertex) {
                     matchedAlternate = true;
                 }

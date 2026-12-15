@@ -18,43 +18,45 @@ import org.dataflowanalysis.analysis.utils.LoggerManager;
 public class DoesFlowType extends AbstractFlowType {
     private static final Logger logger = LoggerManager.getLogger(DoesFlowType.class);
 
-    public DoesFlowType(AbstractSelector sourceSelector, AbstractSelector destinationSelector,
-            List<ConditionalSelector> conditionalSelectors, FlowGraphCollection flowGraphCollection) {
+    public DoesFlowType(AbstractSelector sourceSelector, AbstractSelector destinationSelector, List<ConditionalSelector> conditionalSelectors,
+            FlowGraphCollection flowGraphCollection) {
         super(sourceSelector, destinationSelector, conditionalSelectors, flowGraphCollection);
     }
 
     @Override
     public boolean evaluateFlowType(AbstractVertex<?> vertex, DSLConstraintTrace constraintTrace, DSLContext context) {
         boolean matched = true;
-        var alternateNodes = flowGraphCollection.getTransposeFlowGraphs()
-                .stream()
-                .map(AbstractTransposeFlowGraph::getVertices)
-                .flatMap(Collection::stream)
-                .filter(it -> it.getReferencedElement()
-                        .equals(vertex.getReferencedElement()))
-                .toList();
         if (!sourceSelector.matchesSource(vertex, constraintTrace)) {
             matched = false;
         }
 
-        boolean matchedDestination = destinationSelector.matchesDestination(vertex, constraintTrace);
-
-        if (!matchedDestination) {
-            logger.debug(String.format(SUCCEEDED_MATCHING_MESSAGE, vertex));
-            return true;
-        }
-
-        boolean matchedAlternate = false;
-        for (AbstractVertex<?> alternateVertex : alternateNodes) {
-            boolean matchedAlternateVertex = destinationSelector.matchesSource(alternateVertex, constraintTrace);
-            if (!matchedAlternateVertex) {
-                matchedAlternate = true;
+        boolean reachedDestination;
+        if (this.sourceSelector.hasDataSelector() && destinationSelector.hasDataSelector()) {
+            var alternateNodes = flowGraphCollection.getTransposeFlowGraphs()
+                    .stream()
+                    .map(AbstractTransposeFlowGraph::getVertices)
+                    .flatMap(Collection::stream)
+                    .filter(it -> it.getReferencedElement()
+                            .equals(vertex.getReferencedElement()))
+                    .toList();
+            // The requirement is fulfilled if the destination is reached in at least one variant
+            reachedDestination = false;
+            for (AbstractVertex<?> alternateVertex : alternateNodes) {
+                if (destinationSelector.matchesDestination(alternateVertex, constraintTrace)) {
+                    reachedDestination = true;
+                }
             }
+        } else {
+            reachedDestination = destinationSelector.matchesDestination(vertex, constraintTrace);
         }
-        if (!matchedAlternate) {
-            logger.debug(String.format(SUCCEEDED_MATCHING_MESSAGE, vertex));
-            return true;
+
+        if (reachedDestination) {
+            matched = false;
+        } else if (matched) {
+            logger.debug(String.format(FAILED_MATCHING_MESSAGE, vertex, destinationSelector));
+            constraintTrace.addMissingSelector(vertex, destinationSelector);
         }
+
         for (ConditionalSelector selector : conditionalSelectors) {
             if (!selector.matchesSelector(vertex, context)) {
                 logger.debug(String.format(FAILED_MATCHING_MESSAGE, vertex, selector));

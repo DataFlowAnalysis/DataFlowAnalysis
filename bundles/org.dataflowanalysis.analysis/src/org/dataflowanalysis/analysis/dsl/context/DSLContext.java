@@ -87,6 +87,15 @@ public class DSLContext {
     }
 
     /**
+     * Removes all variable mappings for the given vertex.
+     * @param vertex Vertex whose variable mappings are removed
+     */
+    public void removeMappings(AbstractVertex<?> vertex) {
+        this.context.keySet()
+                .removeIf(it -> it.vertex() == vertex);
+    }
+
+    /**
      * Returns the constraint variables of a given vertex
      * @param vertex Given vertex of which the constraint variables are calculated
      * @return Returns a list of all constraint variables of a given vertex

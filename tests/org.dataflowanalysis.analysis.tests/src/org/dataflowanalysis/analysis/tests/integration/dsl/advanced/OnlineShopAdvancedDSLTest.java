@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.stream.Stream;
+import org.dataflowanalysis.analysis.core.AbstractVertex;
 import org.dataflowanalysis.analysis.dsl.AnalysisConstraint;
 import org.dataflowanalysis.analysis.dsl.result.DSLResult;
 import org.junit.jupiter.api.Test;
@@ -31,25 +32,31 @@ public class OnlineShopAdvancedDSLTest extends AbstractAdvancedDSLTest {
                 Arguments.of("* default: vertex Location.EU neverFlows vertex Location.nonEU"),
                 Arguments.of("* default: vertex name contains User neverFlows vertex Location.nonEU"),
                 Arguments.of("* default: data Sensitivity.Public neverFlows data Encryption.Encrypted"), Arguments.of(
-                        "* default: vertex Location.EU and data !Encryption.Encrypted neverFlows vertex Location.nonEU"));
+                        "* default: vertex Location.EU and data !Encryption.Encrypted neverFlows vertex Location.nonEU"),
+                Arguments.of("* default: data Sensitivity.Public neverFlows data Encryption.$e where present $e"));
     }
 
     @Test
     public void testFlowsWithOnlineShop() {
         List<DSLResult> violations = evaluateModel(this.getConstraintAtIndex(constraints(), 0));
-        assertEquals(3, violations.size());
+        assertEquals(0, violations.size());
     }
 
     @Test
     public void testAlwaysFlowsWithOnlineShop() {
         List<DSLResult> violations = evaluateModel(this.getConstraintAtIndex(constraints(), 1));
-        assertEquals(2, violations.size());
+        assertEquals(1, violations.size());
+        assertEquals(List.of("display"), violations.get(0)
+                .getMatchedVertices()
+                .stream()
+                .map(AbstractVertex::getName)
+                .toList());
     }
 
     @Test
     public void testNotAlwaysFlowsWithOnlineShop() {
         List<DSLResult> violations = evaluateModel(this.getConstraintAtIndex(constraints(), 2));
-        assertEquals(3, violations.size());
+        assertEquals(0, violations.size());
     }
 
     @Test
@@ -98,5 +105,16 @@ public class OnlineShopAdvancedDSLTest extends AbstractAdvancedDSLTest {
     public void testComplexWithOnlineShop() {
         List<DSLResult> violations = evaluateModel(this.getConstraintAtIndex(constraints(), 10));
         assertEquals(1, violations.size());
+    }
+
+    @Test
+    public void testVariableInDataDestinationWithOnlineShop() {
+        List<DSLResult> violations = evaluateModel(this.getConstraintAtIndex(constraints(), 11));
+        assertEquals(1, violations.size());
+        assertEquals(List.of("Database"), violations.get(0)
+                .getMatchedVertices()
+                .stream()
+                .map(AbstractVertex::getName)
+                .toList());
     }
 }

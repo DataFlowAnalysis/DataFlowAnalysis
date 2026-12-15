@@ -36,12 +36,12 @@ public class AdvancedAnalysisConstraint extends AnalysisConstraint {
     @Override
     public List<DSLResult> findViolations(FlowGraphCollection flowGraphCollection) {
         List<DSLResult> results = new ArrayList<>();
+        AbstractFlowType instantiatedFlowType = this.flowType.instantiate(sourceSelector, destinationSelector,
+                conditionalSelectors.getSelectors(), flowGraphCollection);
         for (AbstractTransposeFlowGraph transposeFlowGraph : flowGraphCollection.getTransposeFlowGraphs()) {
             DSLConstraintTrace constraintTrace = new DSLConstraintTrace();
             List<AbstractVertex<?>> violations = new ArrayList<>();
             for (AbstractVertex<?> vertex : transposeFlowGraph.getVertices()) {
-                AbstractFlowType instantiatedFlowType = this.flowType.instantiate(sourceSelector, destinationSelector,
-                        conditionalSelectors.getSelectors(), flowGraphCollection);
                 boolean matched = instantiatedFlowType.evaluateFlowType(vertex, constraintTrace, context);
                 if (matched) {
                     violations.add(vertex);
